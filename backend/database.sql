@@ -1,0 +1,17 @@
+CREATE DATABASE IF NOT EXISTS heartly;
+USE heartly;
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    phone VARCHAR(20),
+    password VARCHAR(255) NOT NULL,
+    college VARCHAR(255),
+    course VARCHAR(255),
+    bio TEXT,
+    is_verified BOOLEAN DEFAULT FALSE,
+    otp VARCHAR(6),
+    otp_expiry DATETIME,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
